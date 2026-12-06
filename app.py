@@ -59,14 +59,11 @@ app.config["SECRET_KEY"] = "scamshield-secret-key"
 # UPLOAD CONFIGURATION
 # =========================================================
 
-UPLOAD_FOLDER = "uploads"
+import os
 
-app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+UPLOAD_FOLDER = "/tmp/uploads"
 
-os.makedirs(
-    UPLOAD_FOLDER,
-    exist_ok=True
-)
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 ALLOWED_EXTENSIONS = {
     "png",
